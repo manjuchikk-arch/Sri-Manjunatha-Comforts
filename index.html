@@ -119,7 +119,7 @@ update();
 
 function update(){
 let used=bookings.map(b=>b.room);
-document.getElementById("available").textContent=20-used.length;
+document.getElementById("available").textContent=21-used.length;
 document.getElementById("total").textContent=bookings.length;
 document.getElementById("guesttotal").textContent=bookings.length;
 document.getElementById("reportbookings").textContent=bookings.length;
@@ -128,7 +128,7 @@ document.getElementById("revenue").textContent="₹"+bookings.reduce((a,b)=>a+Nu
 document.getElementById("roomlist").innerHTML="";
 document.getElementById("roomnumber").innerHTML="";
 
-for(let i=1;i<=20;i++){
+for(let i=1;i<=21;i++){
 let busy=used.includes(String(i));
 document.getElementById("roomlist").innerHTML+=
 `<tr><td>${i}</td><td>${busy?"Booked":"Available"}</td></tr>`;
