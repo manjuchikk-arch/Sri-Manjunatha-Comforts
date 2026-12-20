@@ -3,10 +3,173 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sri Manjunatha Comforts</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f4f9;color:#202b3c}
+header{background:#102b46;color:white;padding:20px}
+header h2{margin:0}
+header p{margin:7px 0 0;color:#cbd8e5}
+nav{display:flex;flex-wrap:wrap;background:#173e60;padding:8px}
+nav button{background:transparent;color:white;border:0;padding:12px;cursor:pointer}
+nav button:hover{background:#285b80}
+main{padding:18px;max-width:1100px;margin:auto}
+h3{color:#173e60}
+.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:white;padding:18px;border-radius:10px;box-shadow:0 2px 8px #0001}
+.number{font-size:27px;font-weight:bold;color:#147c9e;margin-top:10px}
+section{display:none}
+section.active{display:block}
+input,select{width:100%;padding:12px;margin:7px 0;border:1px solid #ccd5df;border-radius:6px}
+.action{background:#147c9e;color:white;border:0;padding:12px 18px;border-radius:6px;margin-top:8px;cursor:pointer}
+table{width:100%;border-collapse:collapse;background:white;margin-top:12px}
+td,th{padding:10px;border:1px solid #ddd;text-align:left}
+th{background:#173e60;color:white}
+.notice{background:#e3f3f9;padding:12px;border-radius:7px}
+@media(max-width:500px){.cards{grid-template-columns:1fr}main{padding:12px}}
+</style>
 </head>
 <body>
-<h1>SRI MANJUNATHA COMFORTS</h1>
+
+<header>
+<h2>SRI MANJUNATHA COMFORTS</h2>
 <p>Hotel Management Software</p>
+</header>
+
+<nav>
+<button onclick="show('dashboard')">Dashboard</button>
+<button onclick="show('rooms')">Rooms</button>
+<button onclick="show('booking')">Booking</button>
+<button onclick="show('guests')">Guests</button>
+<button onclick="show('reports')">Reports</button>
+</nav>
+
+<main>
+
+<section id="dashboard" class="active">
+<h3>Hotel Dashboard</h3>
+<div class="cards">
+<div class="card">Total Rooms<div class="number">20</div></div>
+<div class="card">Available Rooms<div class="number" id="available">20</div></div>
+<div class="card">Total Bookings<div class="number" id="total">0</div></div>
+<div class="card">Total Guests<div class="number" id="guesttotal">0</div></div>
+</div>
+<p class="notice">Welcome to Sri Manjunatha Comforts Management System.</p>
+</section>
+
+<section id="rooms">
+<h3>Room Management</h3>
+<table>
+<thead><tr><th>Room No.</th><th>Status</th></tr></thead>
+<tbody id="roomlist"></tbody>
+</table>
+</section>
+
+<section id="booking">
+<h3>New Room Booking</h3>
+<form id="bookingform">
+<label>Guest Name</label>
+<input id="guestname" required placeholder="Enter guest name">
+<label>Mobile Number</label>
+<input id="mobile" required type="tel" placeholder="Mobile number">
+<label>Room Number</label>
+<select id="roomnumber"></select>
+<label>Check-in Date</label>
+<input id="checkin" type="date" required>
+<label>Check-out Date</label>
+<input id="checkout" type="date" required>
+<label>Room Rent (₹)</label>
+<input id="rent" type="number" min="0" required placeholder="Enter room rent">
+<button class="action" type="submit">Save Booking</button>
+</form>
+</section>
+
+<section id="guests">
+<h3>Guest Records</h3>
+<table>
+<thead><tr><th>Name</th><th>Mobile</th><th>Room</th></tr></thead>
+<tbody id="guestlist"></tbody>
+</table>
+</section>
+
+<section id="reports">
+<h3>Hotel Reports</h3>
+<div class="cards">
+<div class="card">Total Bookings<div class="number" id="reportbookings">0</div></div>
+<div class="card">Total Room Revenue<div class="number" id="revenue">₹0</div></div>
+</div>
+</section>
+
+</main>
+
+<script>
+let bookings=JSON.parse(localStorage.getItem("hotelBookings")||"[]");
+
+function save(){
+localStorage.setItem("hotelBookings",JSON.stringify(bookings));
+update();
+}
+
+function show(id){
+document.querySelectorAll("main section").forEach(s=>s.classList.remove("active"));
+document.getElementById(id).classList.add("active");
+update();
+}
+
+function update(){
+let used=bookings.map(b=>b.room);
+document.getElementById("available").textContent=20-used.length;
+document.getElementById("total").textContent=bookings.length;
+document.getElementById("guesttotal").textContent=bookings.length;
+document.getElementById("reportbookings").textContent=bookings.length;
+document.getElementById("revenue").textContent="₹"+bookings.reduce((a,b)=>a+Number(b.rent),0);
+
+document.getElementById("roomlist").innerHTML="";
+document.getElementById("roomnumber").innerHTML="";
+
+for(let i=1;i<=20;i++){
+let busy=used.includes(String(i));
+document.getElementById("roomlist").innerHTML+=
+`<tr><td>${i}</td><td>${busy?"Booked":"Available"}</td></tr>`;
+if(!busy){
+document.getElementById("roomnumber").innerHTML+=
+`<option value="${i}">Room ${i}</option>`;
+}
+}
+
+document.getElementById("guestlist").innerHTML=bookings.map(b=>
+`<tr><td>${b.name}</td><td>${b.mobile}</td><td>${b.room}</td></tr>`
+).join("");
+}
+
+document.getElementById("bookingform").addEventListener("submit",function(e){
+e.preventDefault();
+
+let room=document.getElementById("roomnumber").value;
+if(!room){alert("No available rooms");return;}
+
+let checkin=document.getElementById("checkin").value;
+let checkout=document.getElementById("checkout").value;
+if(checkout<=checkin){alert("Check-out must be after check-in");return;}
+
+bookings.push({
+name:document.getElementById("guestname").value,
+mobile:document.getElementById("mobile").value,
+room:room,
+checkin:checkin,
+checkout:checkout,
+rent:document.getElementById("rent").value
+});
+
+save();
+this.reset();
+alert("Booking saved successfully!");
+show("dashboard");
+});
+
+update();
+</script>
 </body>
 </html>
+
