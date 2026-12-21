@@ -173,14 +173,7 @@ document.getElementById("roomnumber").innerHTML+=
 }
 }
 
-let busy=used.includes(String(i));
-document.getElementById("roomlist").innerHTML+=
-`<tr><td>${i}</td><td>${busy ? '<span style="color:red;font-weight:bold">Booked</span>' : '<span style="color:green;font-weight:bold">Available</span>'} for(let i=1;i\u003C=21;i++){for(let i=1;i\u003C=21;i++){</td></tr>`;
-if(!busy){
-document.getElementById("roomnumber").innerHTML+=
-`<option value="${i}">Room ${i}</option>`;
-}
-}
+
 
 document.getElementById("guestlist").innerHTML=bookings.map(b=>
 `<tr><td>${b.name}</td><td>${b.mobile}</td><td>${b.room}</td></tr>`
