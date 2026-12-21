@@ -128,10 +128,54 @@ document.getElementById("revenue").textContent="₹"+bookings.reduce((a,b)=>a+Nu
 document.getElementById("roomlist").innerHTML="";
 document.getElementById("roomnumber").innerHTML="";
 
-for(let i=1;i<=21;i++){
+let busy=used.includes(String(i));
+
+document.getElementById("roomlist").innerHTML+=
+`<tr><td>${i}</td><td>${
+busy
+? '<span style="color:red;font-weight:bold">Booked</span>'
+: '<span style="color:green;font-weight:bold">Available</span>'
+}</td></tr>`;
+
+if(!busy){
+document.getElementById("roomnumber").innerHTML+=
+`<option value="${i}">Room ${i}</option>`;
+}
+}
+
+let busy=used.includes(String(i));
+
+document.getElementById("roomlist").innerHTML+=
+`<tr><td>${i}</td><td>${
+busy
+? '<span style="color:red;font-weight:bold">Booked</span>'
+: '<span style="color:green;font-weight:bold">Available</span>'
+}</td></tr>`;
+
+if(!busy){
+document.getElementById("roomnumber").innerHTML+=
+`<option value="${i}">Room ${i}</option>`;
+}
+}
+
+let busy=used.includes(String(i));
+
+document.getElementById("roomlist").innerHTML+=
+`<tr><td>${i}</td><td>${
+busy
+? '<span style="color:red;font-weight:bold">Booked</span>'
+: '<span style="color:green;font-weight:bold">Available</span>'
+}</td></tr>`;
+
+if(!busy){
+document.getElementById("roomnumber").innerHTML+=
+`<option value="${i}">Room ${i}</option>`;
+}
+}
+
 let busy=used.includes(String(i));
 document.getElementById("roomlist").innerHTML+=
-`<tr><td>${i}</td><td>${busy?"Booked":"Available"}</td></tr>`;
+`<tr><td>${i}</td><td>${busy ? '<span style="color:red;font-weight:bold">Booked</span>' : '<span style="color:green;font-weight:bold">Available</span>'} for(let i=1;i\u003C=21;i++){for(let i=1;i\u003C=21;i++){</td></tr>`;
 if(!busy){
 document.getElementById("roomnumber").innerHTML+=
 `<option value="${i}">Room ${i}</option>`;
